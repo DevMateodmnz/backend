@@ -1,0 +1,50 @@
+@* Autor: Javier Romano — Vista de listado de turnos medicos *@
+@model List<TurneroMedicoMVC.DTOs.TurnoListDto>
+@{
+    ViewData["Title"] = "Turnos Medicos";
+}
+
+<h2>Turnos Medicos</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nuevo Turno</a>
+</p>
+
+@if (Model.Count == 0)
+{
+    <p>No hay turnos cargados todavia.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Horario</th>
+                <th>Doctor</th>
+                <th>Paciente</th>
+                <th>Motivo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Horario.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.NombreDoctor</td>
+                    <td>@item.NombrePaciente</td>
+                    <td>@item.Motivo</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

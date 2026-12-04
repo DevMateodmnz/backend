@@ -1,0 +1,24 @@
+@* Autor: Mateo Dominguez — Vista de confirmacion para eliminar un turno *@
+@model TurneroMedicoMVC.DTOs.TurnoListDto
+@{
+    ViewData["Title"] = "Eliminar Turno";
+}
+
+<h2>Eliminar Turno</h2>
+
+<p>Seguro que queres eliminar este turno?</p>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p><strong>Horario:</strong> @Model.Horario.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Doctor:</strong> @Model.NombreDoctor</p>
+        <p><strong>Paciente:</strong> @Model.NombrePaciente</p>
+        <p class="mb-0"><strong>Motivo:</strong> @Model.Motivo</p>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Si, eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
